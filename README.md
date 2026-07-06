@@ -14,6 +14,12 @@
 - **소리 없는 기여** — 집에서 참여하는 온라인 미션 + 인증 카운트
 - **클럽 규칙** — 혼자 와도 어색하지 않은 3가지 규칙 (닉네임만 / 뒤풀이 없음 / 조용해도 OK)
 
+## 배포 & 운영
+
+- **사이트 주소**: https://jungmin36c-max.github.io/amehagae/ (GitHub Pages, 푸시하면 자동 배포)
+- **내용 수정**: `public/content.json` 하나만 고치면 됩니다 — [운영 가이드](docs/OPERATIONS.md) 참고
+- 신청 버튼은 각 모임의 `applyUrl`(카카오 오픈채팅/구글 폼 링크)로 연결됩니다
+
 ## 실행
 
 ```bash
@@ -26,7 +32,7 @@ Vite + React + Tailwind CSS v4. 빌드 결과물은 Vercel / Netlify에 그대�
 
 ## 데이터
 
-현재는 `src/data/meetups.js`의 목데이터(카테고리별 2개, 총 8개 모임 + 4개 온라인 미션)를 사용합니다.
+모임·미션·설정은 `public/content.json`에서 로드합니다 (카테고리·클럽 규칙 같은 뼈대는 `src/data/meetups.js`).
 
 실서비스 전환 시:
 

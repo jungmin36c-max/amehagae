@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Character, { CATEGORY_CHARACTER } from './components/Character.jsx'
-import { CATEGORIES, MEETUPS, MISSIONS, RULES } from './data/meetups.js'
+import { CATEGORIES, RULES, loadContent } from './data/meetups.js'
 
 /* ---------------------------------- 공통 ---------------------------------- */
 
@@ -239,14 +239,19 @@ function MeetupCard({ meetup, onOpen }) {
   )
 }
 
-function Meetups({ filter, setFilter, onOpen }) {
-  const list = filter === 'all' ? MEETUPS : MEETUPS.filter((m) => m.category === filter)
+function Meetups({ meetups, weekLabel, filter, setFilter, onOpen }) {
+  const list = filter === 'all' ? meetups : meetups.filter((m) => m.category === filter)
   const chips = [{ id: 'all', label: '전부' }, ...Object.values(CATEGORIES)]
   return (
     <section id="meetups" className="border-b-2 border-ink bg-white scroll-mt-16">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
+            {weekLabel && (
+              <p className="mb-2 inline-block border-2 border-ink bg-ae-yellow px-2.5 py-0.5 text-xs font-black">
+                {weekLabel}
+              </p>
+            )}
             <h2 className="display text-4xl font-black sm:text-5xl">이번 주, 딱 한 번</h2>
             <p className="mt-2 text-sm font-medium text-ink/60">
               신청하고, 다녀오고, 깔끔하게 해산. 그게 전부입니다.
@@ -279,7 +284,7 @@ function Meetups({ filter, setFilter, onOpen }) {
 
 /* -------------------------------- 상세 모달 -------------------------------- */
 
-function MeetupDetail({ meetup, onClose }) {
+function MeetupDetail({ meetup, settings, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -294,6 +299,8 @@ function MeetupDetail({ meetup, onClose }) {
   const cat = CATEGORIES[meetup.category]
   const left = meetup.capacity - meetup.joined
   const full = left <= 0
+  const applyUrl = meetup.applyUrl || settings?.fallbackApplyUrl
+  const isOpenChat = /open\.kakao\.com/.test(applyUrl ?? '')
 
   return (
     <div
@@ -397,12 +404,15 @@ function MeetupDetail({ meetup, onClose }) {
             </div>
           ) : (
             <a
-              href={meetup.applyUrl}
+              href={applyUrl}
               target="_blank"
               rel="noreferrer"
               className="block border-2 border-ink bg-ink px-6 py-4 text-center text-base font-black text-white transition hover:bg-ae-red"
             >
-              슬쩍 같이 가기 → <span className="font-medium text-white/70">(원본 공고로 이동)</span>
+              슬쩍 같이 가기 →{' '}
+              <span className="font-medium text-white/70">
+                {isOpenChat ? '(카카오 오픈채팅으로 이동)' : '(신청 페이지로 이동)'}
+              </span>
             </a>
           )}
         </div>
@@ -413,7 +423,7 @@ function MeetupDetail({ meetup, onClose }) {
 
 /* -------------------------------- 온라인 미션 ------------------------------- */
 
-function Missions() {
+function Missions({ missions }) {
   const [done, setDone] = useState({})
   return (
     <section id="missions" className="border-b-2 border-ink bg-stage scroll-mt-16">
@@ -429,7 +439,7 @@ function Missions() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {MISSIONS.map((m) => {
+          {missions.map((m) => {
             const cat = CATEGORIES[m.category]
             const checked = !!done[m.id]
             return (
@@ -442,14 +452,25 @@ function Missions() {
                   <p className="mt-3 text-[11px] font-bold text-ink/40">
                     이번 주 {m.joined + (checked ? 1 : 0)}명이 조용히 참여했어요
                   </p>
-                  <button
-                    onClick={() => setDone((d) => ({ ...d, [m.id]: !d[m.id] }))}
-                    className={`mt-2.5 border-2 border-ink px-3 py-2 text-xs font-black transition ${
-                      checked ? 'bg-ae-green text-white' : 'bg-white hover:bg-paper'
-                    }`}
-                  >
-                    {checked ? '✓ 인증 완료 (뿌듯)' : '이번 주 인증하기'}
-                  </button>
+                  {m.submitUrl ? (
+                    <a
+                      href={m.submitUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2.5 border-2 border-ink bg-white px-3 py-2 text-center text-xs font-black transition hover:bg-paper"
+                    >
+                      이번 주 인증하기 →
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => setDone((d) => ({ ...d, [m.id]: !d[m.id] }))}
+                      className={`mt-2.5 border-2 border-ink px-3 py-2 text-xs font-black transition ${
+                        checked ? 'bg-ae-green text-white' : 'bg-white hover:bg-paper'
+                      }`}
+                    >
+                      {checked ? '✓ 인증 완료 (뿌듯)' : '이번 주 인증하기'}
+                    </button>
+                  )}
                 </div>
               </div>
             )
@@ -525,9 +546,41 @@ function Footer() {
 
 /* ---------------------------------- 앱 ----------------------------------- */
 
+function LoadingScreen({ error, onRetry }) {
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
+      <Character variant="mae" className="bob h-28 w-auto" />
+      {error ? (
+        <>
+          <p className="text-sm font-black">모임 정보를 불러오지 못했어요 😥</p>
+          <p className="max-w-sm text-xs text-ink/50">{error}</p>
+          <button
+            onClick={onRetry}
+            className="border-2 border-ink bg-ink px-4 py-2 text-xs font-black text-white hover:bg-ae-red"
+          >
+            다시 시도하기
+          </button>
+        </>
+      ) : (
+        <p className="text-sm font-black text-ink/60">애매하게 판 깔고 있어요…</p>
+      )}
+    </div>
+  )
+}
+
 export default function App() {
   const [filter, setFilter] = useState('all')
   const [selected, setSelected] = useState(null)
+  const [content, setContent] = useState(null)
+  const [error, setError] = useState(null)
+
+  const load = () => {
+    setError(null)
+    loadContent()
+      .then(setContent)
+      .catch((e) => setError(e.message))
+  }
+  useEffect(load, [])
 
   const pickCategory = (id) => {
     setFilter(id)
@@ -540,13 +593,27 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Categories onPick={pickCategory} />
-        <Meetups filter={filter} setFilter={setFilter} onOpen={setSelected} />
-        <Missions />
-        <Rules />
+        {content ? (
+          <>
+            <Categories onPick={pickCategory} />
+            <Meetups
+              meetups={content.meetups}
+              weekLabel={content.settings.weekLabel}
+              filter={filter}
+              setFilter={setFilter}
+              onOpen={setSelected}
+            />
+            <Missions missions={content.missions} />
+            <Rules />
+          </>
+        ) : (
+          <LoadingScreen error={error} onRetry={load} />
+        )}
       </main>
       <Footer />
-      {selected && <MeetupDetail meetup={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <MeetupDetail meetup={selected} settings={content?.settings} onClose={() => setSelected(null)} />
+      )}
     </>
   )
 }

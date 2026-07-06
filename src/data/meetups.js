@@ -1,6 +1,10 @@
 /**
- * 목데이터 — 실서비스에서는 1365 자원봉사포털 API(행정안전부_자원봉사정보) +
- * 운영자 큐레이션 DB로 교체할 자리입니다. applyUrl은 원본 출처/오픈채팅 링크를 넣습니다.
+ * 카테고리·클럽 규칙 같은 '사이트의 뼈대'는 여기(코드)에,
+ * 매주 바뀌는 모임·미션 데이터는 public/content.json에 있습니다.
+ * 운영 중 내용 수정은 content.json만 고치면 됩니다 (docs/OPERATIONS.md 참고).
+ *
+ * 실서비스 확장 시에는 content.json 대신 1365 자원봉사포털 API
+ * (공공데이터포털 '행정안전부_자원봉사정보') + 큐레이션 DB를 붙입니다.
  */
 
 export const CATEGORIES = {
@@ -34,184 +38,6 @@ export const CATEGORIES = {
   },
 }
 
-export const MEETUPS = [
-  {
-    id: 'env-1',
-    category: 'env',
-    title: '한강 플로깅, 걷다가 줍기',
-    oneLiner: '뛰지 않습니다. 걷습니다. 줍는 건 덤.',
-    date: '7월 12일 (토)',
-    time: '오전 10:00',
-    duration: '2시간',
-    place: '뚝섬한강공원 자벌레 앞',
-    address: '서울 광진구 강변북로 139',
-    capacity: 8,
-    joined: 5,
-    supplies: ['편한 운동화', '텀블러 (음료 제공)', '장갑·집게는 클럽이 준비'],
-    directions: '7호선 뚝섬유원지역 2번 출구에서 도보 3분. 초록 조끼 입은 호스트가 서 있어요.',
-    note: '끝나고 각자 해산합니다. 뒤풀이 없음 보장.',
-    recommend: '주말 오전을 헐겁게 쓰고 싶은 분, 운동 겸 착한 일 하고 싶은 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'env-2',
-    category: 'env',
-    title: '카페 일회용컵 수거 스탬프 투어',
-    oneLiner: '동네 카페 4곳을 돌며 방치된 컵을 수거해요.',
-    date: '7월 13일 (일)',
-    time: '오후 2:00',
-    duration: '1시간 30분',
-    place: '망원역 1번 출구',
-    address: '서울 마포구 월드컵로 72',
-    capacity: 6,
-    joined: 2,
-    supplies: ['에코백 하나', '그게 전부예요'],
-    directions: '망원역 1번 출구 지상. 노란 풍선 든 호스트를 찾으세요.',
-    note: '코스 지도와 미션 리플렛은 호스트가 나눠드립니다. 말 안 해도 됩니다.',
-    recommend: '산책은 좋아하는데 명분이 필요한 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'kids-1',
-    category: 'kids',
-    title: '지역아동센터 그림책 읽어주기',
-    oneLiner: '한 명당 아이 한 명, 그림책 두 권이면 끝.',
-    date: '7월 16일 (수)',
-    time: '오후 4:30',
-    duration: '1시간 30분',
-    place: '성북구 꿈터 지역아동센터',
-    address: '서울 성북구 동소문로 안내 후 공지',
-    capacity: 4,
-    joined: 3,
-    supplies: ['준비물 없음', '그림책은 센터에 있어요'],
-    directions: '한성대입구역 6번 출구에서 도보 7분. 상세 위치는 신청 후 안내.',
-    note: '아이들과 뭘 해야 할지 모르겠다면 호스트의 진행 카드만 따라가면 됩니다.',
-    recommend: '아이는 좋지만 체력은 아끼고 싶은 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'kids-2',
-    category: 'kids',
-    title: '점자 그림책 타이핑 (집에서)',
-    oneLiner: '집에서, 파자마 차림으로, 아무 때나.',
-    date: '7월 14일 (월) ~ 20일 (일)',
-    time: '내 맘대로',
-    duration: '회당 40분',
-    place: '온라인 (어디서든)',
-    address: '링크 참여',
-    capacity: 20,
-    joined: 11,
-    supplies: ['노트북', '따뜻한 마음 약간'],
-    directions: '신청하면 타이핑 가이드 문서와 원고를 보내드립니다.',
-    note: '결과물은 시각장애 아동용 점자 도서 제작에 쓰입니다. 얼굴 공개 없음.',
-    recommend: '외출은 싫지만 뭔가 하고는 싶은 날',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'dogs-1',
-    category: 'dogs',
-    title: '보호소 유기견 산책 메이트',
-    oneLiner: '개 초보 환영. 가이드가 처음부터 끝까지 동행.',
-    date: '7월 12일 (토)',
-    time: '오후 1:00',
-    duration: '2시간',
-    place: '남양주 위더스 보호소',
-    address: '경기 남양주시 (셔틀 정보 신청 후 안내)',
-    capacity: 5,
-    joined: 4,
-    supplies: ['긴바지 필수', '리드줄·간식은 보호소 제공'],
-    directions: '경의중앙선 도농역 1번 출구에서 셔틀 탑승 (12:30 출발).',
-    note: '대형견이 무서우면 소형견 산책조로 배정해 드려요. 말만 하세요.',
-    recommend: '강아지 영상만 보다가 죄책감이 든 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'dogs-2',
-    category: 'dogs',
-    title: '입양 홍보 사진 보정 원데이',
-    oneLiner: '사진 잘 찍는 사람 말고, 정성 있는 사람을 찾아요.',
-    date: '7월 19일 (토)',
-    time: '오후 3:00',
-    duration: '2시간',
-    place: '홍대 모임 라운지 (조용한 곳)',
-    address: '서울 마포구 와우산로 안내 후 공지',
-    capacity: 6,
-    joined: 1,
-    supplies: ['노트북 또는 스마트폰', '보정 앱은 현장에서 알려드림'],
-    directions: '홍대입구역 9번 출구 도보 5분. 입구에서 하(빨강) 스티커를 찾으세요.',
-    note: '각자 헤드폰 끼고 조용히 작업하다 갑니다. 결과물은 보호소 입양 공고에 사용.',
-    recommend: '카페에서 노트북 하는 김에 좋은 일도 하고 싶은 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'local-1',
-    category: 'local',
-    title: '동네 어르신 스마트폰 과외',
-    oneLiner: '카톡 프사 바꿔드리기부터 시작합니다.',
-    date: '7월 17일 (목)',
-    time: '오후 7:00',
-    duration: '1시간 30분',
-    place: '연남동 주민센터 2층',
-    address: '서울 마포구 성미산로 안내 후 공지',
-    capacity: 6,
-    joined: 6,
-    supplies: ['본인 스마트폰', '인내심 두 스푼'],
-    directions: '홍대입구역 3번 출구 도보 10분. 2층 강당으로 바로 올라오세요.',
-    note: '1:1 매칭이라 여러 사람 앞에서 말할 일이 없습니다.',
-    recommend: '가르치는 건 좋은데 나서는 건 싫은 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-  {
-    id: 'local-2',
-    category: 'local',
-    title: '골목 화단 게릴라 가드닝',
-    oneLiner: '방치된 화단에 꽃 심고 조용히 사라지기.',
-    date: '7월 20일 (일)',
-    time: '오전 9:30',
-    duration: '2시간',
-    place: '성수동 연무장길 골목',
-    address: '서울 성동구 연무장길 안내 후 공지',
-    capacity: 8,
-    joined: 3,
-    supplies: ['더러워져도 되는 옷', '모종·삽은 클럽이 준비'],
-    directions: '성수역 3번 출구 도보 6분. 파란 앞치마의 호스트가 기다립니다.',
-    note: '심고 나면 각자 인증샷 한 장 찍고 해산. 이름도 안 물어봐요.',
-    recommend: '식물은 못 키우지만 심는 건 해보고 싶은 분',
-    applyUrl: 'https://www.1365.go.kr',
-  },
-]
-
-export const MISSIONS = [
-  {
-    id: 'm-env',
-    category: 'env',
-    title: '분리배출 인증샷',
-    desc: '이번 주 가장 뿌듯했던 분리배출 한 컷. 라벨 뗀 페트병이면 만점.',
-    joined: 128,
-  },
-  {
-    id: 'm-kids',
-    category: 'kids',
-    title: '그림책 한 권 녹음하기',
-    desc: '스마트폰으로 그림책 한 권을 낭독 녹음해 보내주세요. 오디오북이 됩니다.',
-    joined: 46,
-  },
-  {
-    id: 'm-dogs',
-    category: 'dogs',
-    title: '입양 공고 1개 공유하기',
-    desc: '오래 기다린 아이의 공고를 내 SNS에 슬쩍 올려주기. 계정 비공개여도 OK.',
-    joined: 214,
-  },
-  {
-    id: 'm-local',
-    category: 'local',
-    title: '단골가게 리뷰 남기기',
-    desc: '동네 오래된 가게에 정성스러운 리뷰 한 줄. 사장님은 모르셔도 됩니다.',
-    joined: 87,
-  },
-]
-
 /** 혼자 와도 전혀 어색하지 않은 규칙 */
 export const RULES = [
   {
@@ -230,3 +56,15 @@ export const RULES = [
     desc: '미션 리플렛만 따라가면 끝. 침묵은 어색함이 아니라 컨셉입니다.',
   },
 ]
+
+/** public/content.json 로드 — 모임·미션·설정 */
+export async function loadContent() {
+  const res = await fetch(`${import.meta.env.BASE_URL}content.json`, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`content.json 로드 실패 (${res.status})`)
+  const data = await res.json()
+  return {
+    settings: data.settings ?? {},
+    meetups: data.meetups ?? [],
+    missions: data.missions ?? [],
+  }
+}
